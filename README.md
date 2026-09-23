@@ -21,11 +21,9 @@ open `http://localhost:4321`. Run `npm run build` for a static production build.
 
 ## deploying
 
-this site is fully static. 
+this site is fully static. `npm run build` writes the site to `dist`; no server adapter or runtime environment variables are needed.
 
-connect this repository to a static host with `npm run build` as the build command and `dist` as the output directory. no server adapter or runtime environment variables are needed.
-
-add a subdomain in the host's custom-domain settings, then update its DNS record as instructed by the host.
+for fly.io, the Dockerfile builds Astro and serves `dist` with Nginx. `fly.toml` uses a single small Machine in Singapore and stops it while idle. after creating the app, deploy with `fly deploy --ha=false`. add `miilk.hse.tw` with `fly certs add miilk.hse.tw`, then follow `fly certs setup miilk.hse.tw` for the DNS records.
 
 ## license
 

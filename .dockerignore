@@ -1,0 +1,15 @@
+.git
+.astro
+dist
+node_modules
+reference
+.env
+.env.*
+.vercel
+.netlify
+.wrangler
+original.png
+clean.png
+cleaned.png
+img.html
+.DS_Store
