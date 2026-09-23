@@ -1,0 +1,55 @@
+---
+import type { Project } from '../data/projects';
+import FadedProjectImage from './FadedProjectImage.astro';
+
+interface Props { project: Project; }
+const { project } = Astro.props;
+const projectHref = project.caseStudy ?? project.live ?? project.href;
+const projectIsExternal = !project.caseStudy;
+---
+
+<article class={`project-card accent-${project.accent}`}>
+  <div class="project-art">
+    <FadedProjectImage src={project.image} alt={project.imageAlt} />
+  </div>
+  <div class="project-body">
+    <div class="project-meta"><span>{project.category}</span><span class="project-star" aria-hidden="true">*</span></div>
+    <h3><a href={projectHref} target={projectIsExternal ? '_blank' : undefined} rel={projectIsExternal ? 'noopener noreferrer' : undefined}>{project.title}<span aria-hidden="true">{projectIsExternal ? '↗' : '→'}</span></a></h3>
+    <p>{project.description}</p>
+    <div class="project-bottom">
+      <div class="project-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
+      <div class="project-links">
+        {project.caseStudy && <a class="case-link" href={project.caseStudy}>case study →</a>}
+        <a class="source-link" href={project.href} target="_blank" rel="noopener noreferrer">source ↗</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card { border: 1px solid var(--line); background: var(--surface); min-width: 0; transition: transform .25s ease, border-color .25s ease; }
+  .project-card:hover { transform: translateY(-4px); border-color: var(--muted); }
+  .project-art { height: 210px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .accent-green .project-art { background: #303b2b; }
+  .accent-yellow .project-art { background: #493c31; }
+  .accent-aqua .project-art { background: #2e3f43; }
+  .accent-purple .project-art { background: #393345; }
+  .project-body { padding: 23px 24px 21px; }
+  .project-meta { display: flex; justify-content: space-between; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: .68rem; }
+  .project-star { color: var(--yellow); font-size: 1rem; line-height: .6; }
+  h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 560; line-height: 1.16; margin: 16px 0 12px; }
+  h3 a { color: var(--fg); text-decoration: none; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  h3 a span { font-family: var(--mono); font-size: 1rem; color: var(--yellow); transition: transform .2s; }
+  h3 a:hover span { transform: translate(3px,-3px); }
+  p { color: var(--muted-light); line-height: 1.48; font-size: .95rem; min-height: 4.2em; margin: 0; }
+  .project-bottom { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 17px; display: flex; align-items: end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }.project-tags span { border: 1px solid var(--line); color: var(--muted); padding: 4px 7px; font-size: .67rem; }
+  .project-links { display: flex; align-items: stretch; gap: 7px; flex: none; }
+  .project-links a { display: inline-flex; align-items: center; min-height: 34px; padding: 7px 10px; font-size: .73rem; text-decoration: none; }
+  .case-link { border: 1px solid var(--yellow); background: var(--yellow); color: var(--bg-deep); font-weight: 700; }
+  .source-link { border: 1px solid var(--aqua); color: var(--aqua); }
+  .case-link:hover { border-color: var(--fg); background: var(--fg); }
+  .source-link:hover { background: var(--aqua); color: var(--bg-deep); }
+  @media (max-width: 650px) { .project-art { height: 190px; } }
+  @media (prefers-reduced-motion: reduce) { .project-card, h3 a span { transition: none; } }
+</style>

@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import DesignCaseStudy from '../components/DesignCaseStudy.astro';
+import GraphicWorkCard from '../components/GraphicWorkCard.astro';
+import MediaLightbox from '../components/MediaLightbox.astro';
+import { projects } from '../data/projects';
+import { archiveRows, designProjects } from '../data/graphics';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="Projects" description="Selected projects and experiments by Rin.">
+  <div class="wrap">
+    <header class="page-heading"><span class="eyebrow">stuff i made</span><h1>Projects<span class="dot">.</span></h1><p>Useful tools, weird experiments, and ideas I wanted to try out and see how they turn out to be. Some turned out to be fun; some are... not quite as practical.</p></header>
+    <section class="work-section code-section" aria-labelledby="code-heading">
+      <div class="work-heading">
+        <div><span class="section-label">code & interactive</span><h2 id="code-heading">Things that run<span>.</span></h2></div>
+        <p>Tools, web experiments, and weird systems built to solve a problem or chase an idea.</p>
+      </div>
+      <div class="project-label">selected code projects</div>
+      <div class="projects-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
+    </section>
+
+    <section class="work-section graphics-section" aria-labelledby="graphics-heading">
+      <div class="work-heading">
+        <div><span class="section-label">graphic design & motion</span><h2 id="graphics-heading">Things to look at<span>.</span></h2></div>
+        <p>Posters, layouts, identities, illustrations, and motion work presented with the media itself in front.</p>
+      </div>
+      <div class="project-label">selected case studies</div>
+      <div class="design-studies">{designProjects.map((project) => <DesignCaseStudy project={project} />)}</div>
+      <div class="archive-heading">
+        <div><span class="section-label">smaller pieces & experiments</span><h3>Visual archive<span>.</span></h3></div>
+        <p>Loose studies, tournament assets, and identity pieces that still deserve somewhere to live.</p>
+      </div>
+      <div class="archive-rows">{archiveRows.map((row) => <div class={`archive-row layout-${row.layout}`}>{row.works.map((work) => <GraphicWorkCard work={work} />)}</div>)}</div>
+    </section>
+    <aside class="more-work"><div><span class="section-label">still curious?</span><h2>There's more in the notebook.</h2><p>Older ideas, experiments, and source code live on GitHub.</p></div><a href={site.github} target="_blank" rel="me noopener noreferrer">visit github ↗</a></aside>
+  </div>
+  <MediaLightbox />
+</BaseLayout>
+
+<style>
+  .dot { color: var(--yellow); }
+  .work-section { scroll-margin-top: 25px; }
+  .code-section { padding-top: 12px; }
+  .graphics-section { padding-top: 96px; }
+  .work-heading { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(280px, 430px); gap: 40px; align-items: end; padding-bottom: 27px; }
+  .work-heading h2 { margin: 7px 0 0; font-family: var(--serif); font-size: clamp(2.25rem, 4vw, 3.35rem); font-weight: 540; letter-spacing: -.045em; line-height: 1; }
+  .work-heading h2 span { color: var(--yellow); }
+  .work-heading p { margin: 0; color: var(--muted-light); font-size: .9rem; line-height: 1.5; }
+  .project-label { color: var(--muted); border-top: 1px solid var(--line); padding: 19px 0; text-transform: uppercase; font-size: .68rem; letter-spacing: .12em; }
+  .projects-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 14px; }
+  .projects-grid :global(.project-card) { grid-column: span 5; }
+  .projects-grid :global(.project-card:nth-child(4n + 1)), .projects-grid :global(.project-card:nth-child(4n)) { grid-column: span 7; }
+  .projects-grid :global(.project-art) { height: 235px; }
+  .design-studies { display: grid; gap: 18px; }
+  .archive-heading { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(280px, 430px); gap: 40px; align-items: end; margin-top: 90px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .archive-heading h3 { margin: 6px 0 0; font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 530; line-height: 1; letter-spacing: -.04em; }
+  .archive-heading h3 span { color: var(--yellow); }
+  .archive-heading p { margin: 0; color: var(--muted-light); font-size: .86rem; line-height: 1.5; }
+  .archive-rows { display: grid; gap: 14px; padding-top: 20px; }
+  .archive-row { display: grid; gap: 14px; align-items: stretch; }
+  .archive-row.layout-triptych { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .archive-row.layout-wide-square { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); }
+  .archive-row.layout-full { grid-template-columns: minmax(0, 1fr); }
+  .more-work { margin-top: 85px; padding: 35px 40px; background: var(--surface-raised); border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+  .more-work h2 { font-family: var(--serif); font-size: 2rem; font-weight: 530; margin: 8px 0 3px; }.more-work p { color: var(--muted-light); margin: 0; font-size: .9rem; line-height: 1.45; }
+  .more-work a { border: 1px solid var(--yellow); color: var(--yellow); padding: 12px 17px; white-space: nowrap; text-decoration: none; font-size: .78rem; }.more-work a:hover { background: var(--yellow); color: var(--bg-deep); }
+  @media(max-width: 900px) { .projects-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.projects-grid :global(.project-card), .projects-grid :global(.project-card:nth-child(4n + 1)), .projects-grid :global(.project-card:nth-child(4n)) { grid-column: span 1; }.work-heading, .archive-heading { grid-template-columns: 1fr; gap: 16px; }.work-heading > p, .archive-heading > p { max-width: 560px; } }
+  @media(max-width: 700px) { .projects-grid { grid-template-columns: 1fr; }.archive-row.layout-triptych, .archive-row.layout-wide-square, .archive-row.layout-full { grid-template-columns: minmax(0, 1fr); }.projects-grid :global(.project-art) { height: 220px; }.graphics-section { padding-top: 75px; }.archive-heading { margin-top: 70px; }.more-work { margin-top: 65px; padding: 27px; align-items: start; flex-direction: column; } }
+</style>

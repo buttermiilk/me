@@ -1,0 +1,84 @@
+---
+interface Solver { name: string; href?: string; avatar?: string; }
+interface Props {
+  title?: string;
+  solvers?: Solver[];
+  authors?: string[];
+  points?: number;
+  category?: string | string[];
+  solves?: number;
+  files?: string[];
+  remote?: string;
+  flag?: string;
+  solvedInTime?: string;
+  instancer?: string;
+}
+
+const {
+  title,
+  solvers = [],
+  authors = [],
+  points,
+  category,
+  solves,
+  files = [],
+  remote,
+  flag,
+  solvedInTime,
+  instancer,
+} = Astro.props;
+const categories = Array.isArray(category) ? category : category ? [category] : [];
+interface Fact { label: string; value: string; kind: string; }
+const facts = [
+  authors.length && { label: 'author', value: authors.join(', '), kind: 'author' },
+  categories.length && { label: 'category', value: categories.join(' / '), kind: 'category' },
+  points !== undefined && { label: 'points', value: String(points), kind: 'points' },
+  solves !== undefined && { label: 'solves', value: String(solves), kind: 'solves' },
+  solvers.length && { label: 'solver', value: solvers.map((solver) => solver.name).join(', '), kind: 'solver' },
+  files.length && { label: 'files', value: files.join(', '), kind: 'files' },
+  remote && { label: 'remote', value: remote, kind: 'remote' },
+  solvedInTime !== undefined && { label: 'solved in time?', value: solvedInTime, kind: solvedInTime.toLowerCase() === 'yes' ? 'status-yes' : 'status-no' },
+  instancer !== undefined && { label: 'instancer', value: instancer, kind: instancer.toLowerCase().startsWith('no ') ? 'instancer-off' : 'instancer' },
+].filter(Boolean) as Fact[];
+---
+
+<aside class="challenge-card">
+  <header>
+    <span>CHALLENGE / {categories[0]?.toUpperCase() ?? 'CTF'}</span>
+    <span aria-hidden="true">[*]</span>
+  </header>
+  {title && <h4>{title}</h4>}
+  {facts.length > 0 && <dl>{facts.map(({ label, value, kind }) => <div data-kind={kind}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+  <div class="challenge-description"><slot /></div>
+  {flag && <div class="flag"><span>flag / hover to reveal</span><code>{flag}</code></div>}
+</aside>
+
+<style>
+  .challenge-card { --challenge-accent: var(--purple); margin: 2rem 0; border: 1px solid #74576b; background: #332b34; box-shadow: 6px 6px 0 #1d2021; color: var(--fg); }
+  header { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #74576b; padding: .7rem .9rem; color: var(--challenge-accent); font-size: .67rem; letter-spacing: .12em; }
+  h4 { margin: 0; padding: 1rem .9rem .7rem; font-family: var(--serif); font-size: 1.55rem; font-weight: 560; line-height: 1.15; }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 .9rem .85rem; padding: 0; gap: 1px; background: #74576b; border: 1px solid #74576b; }
+  dl div { --fact-color: var(--muted); position: relative; min-width: 0; padding: .68rem .75rem .72rem .85rem; background: #332b34; box-shadow: inset 3px 0 0 var(--fact-color); }
+  dl div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  dt { color: var(--fact-color); font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
+  dt::before { content: '▪'; margin-right: .45rem; }
+  dd { margin: .22rem 0 0; overflow-wrap: anywhere; color: var(--fact-value, var(--fg)); font-size: .84rem; font-weight: 700; line-height: 1.35; }
+  [data-kind='author'] { --fact-color: var(--orange); }
+  [data-kind='category'] { --fact-color: var(--purple); --fact-value: #e6a7b7; }
+  [data-kind='points'] { --fact-color: var(--yellow); --fact-value: var(--yellow); }
+  [data-kind='solves'] { --fact-color: var(--green); --fact-value: var(--green); }
+  [data-kind='solver'] { --fact-color: var(--blue); --fact-value: #a8c3bb; }
+  [data-kind='files'] { --fact-color: var(--yellow); --fact-value: #ead5a4; }
+  [data-kind='remote'], [data-kind='instancer'] { --fact-color: var(--aqua); --fact-value: #acd0a0; }
+  [data-kind='status-yes'] { --fact-color: var(--green); --fact-value: var(--green); }
+  [data-kind='status-no'] { --fact-color: var(--red); --fact-value: #ff8372; }
+  [data-kind='instancer-off'] { --fact-color: var(--muted); --fact-value: var(--muted-light); }
+  .challenge-description { padding: .9rem; color: var(--muted-light); font-size: .92rem; line-height: 1.48; }
+  .challenge-description :global(> :first-child) { margin-top: 0; }
+  .challenge-description :global(> :last-child) { margin-bottom: 0; }
+  .flag { display: grid; gap: .35rem; padding: .75rem .9rem .9rem; border-top: 1px dashed #74576b; }
+  .flag > span { color: var(--muted); font-size: .62rem; text-transform: uppercase; letter-spacing: .08em; }
+  .flag code { width: fit-content; max-width: 100%; filter: blur(5px); transition: filter .18s; overflow-wrap: anywhere; user-select: all; }
+  .flag code:hover, .flag code:focus { filter: none; }
+  @media(max-width: 520px) { dl { grid-template-columns: 1fr; }.challenge-card { box-shadow: 4px 4px 0 #1d2021; } }
+</style>

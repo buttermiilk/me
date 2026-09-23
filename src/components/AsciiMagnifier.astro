@@ -1,0 +1,21 @@
+---
+import rows from '../data/magnifierAscii.json';
+
+const cream = [235, 219, 178];
+const liftColor = (hex: string) => {
+  const source = [1, 3, 5].map((index) => Number.parseInt(hex.slice(index, index + 2), 16));
+  return `#${source.map((channel, index) => Math.round(channel * .68 + cream[index] * .32).toString(16).padStart(2, '0')).join('')}`;
+};
+---
+
+<div class="magnifier" role="img">
+  <div class="ascii-canvas" aria-hidden="true">
+    {rows.map((row) => <span class="ascii-row">{row.map(([color, characters]) => <span style={`color:${liftColor(color)}`}>{characters}</span>)}</span>)}
+  </div>
+</div>
+
+<style>
+  .magnifier { min-width: 0; min-height: 0; width: 100%; height: 100%; display: grid; place-items: end; overflow: hidden; container-type: size; }
+  .ascii-canvas { width: max-content; max-width: 100%; font-family: var(--mono); font-size: min(7px, 1.95cqw, 1.3cqh); font-weight: 400; line-height: 1; letter-spacing: 0; white-space: pre; transform: scaleX(.9); transform-origin: right bottom; }
+  .ascii-row { display: block; height: 1em; }
+</style>

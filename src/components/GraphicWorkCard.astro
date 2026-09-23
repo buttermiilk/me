@@ -1,0 +1,36 @@
+---
+import type { ArchiveWork } from '../data/graphics';
+import ZoomableImage from './ZoomableImage.astro';
+
+interface Props {
+  work: ArchiveWork;
+}
+
+const { work } = Astro.props;
+---
+
+<article class={`graphic-card layout-${work.layout}`}>
+  <figure>
+    <div class="media-frame">
+      <ZoomableImage src={work.src} alt={work.alt} label={work.title} pixelated={work.pixelated} />
+    </div>
+    <figcaption>
+      <div><span>{work.category}</span><h3>{work.title}</h3></div>
+      <span aria-hidden="true">still</span>
+    </figcaption>
+  </figure>
+</article>
+
+<style>
+  .graphic-card { min-width: 0; height: 100%; border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+  figure { margin: 0; height: 100%; display: flex; flex-direction: column; }
+  .media-frame { aspect-ratio: 1; overflow: hidden; background: var(--bg-deep); border-bottom: 1px solid var(--line); }
+  .layout-wide .media-frame { aspect-ratio: 16 / 9; }
+  .layout-full .media-frame { aspect-ratio: 3 / 1; }
+
+  figcaption { flex: 1; display: flex; justify-content: space-between; align-items: end; gap: 14px; padding: 14px 16px 16px; }
+  figcaption > span { color: var(--yellow); font-size: .75rem; }
+  figcaption div > span { color: var(--muted); font-size: .59rem; letter-spacing: .09em; text-transform: uppercase; }
+  h3 { margin: 4px 0 0; font-family: var(--serif); font-size: 1.15rem; font-weight: 530; line-height: 1.1; letter-spacing: -.025em; }
+
+</style>

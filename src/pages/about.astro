@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AsciiMagnifier from '../components/AsciiMagnifier.astro';
+import SpotifyList from '../components/SpotifyList.astro';
+import { site, socialLinks } from '../data/site';
+---
+
+<BaseLayout title="About" description="A little more about Rin and this site.">
+  <div class="wrap">
+    <header class="page-heading"><span class="eyebrow">the person behind the page</span><h1>Hi, I'm Rin<span class="bang">!</span></h1><p>I mostly do random things for fun and I'm interested in what happens when design, technology, and language meet. This site is a place to try and bring those together.</p></header>
+    <div class="about-grid">
+      <div class="about-copy prose">
+        <h2>A few things about me</h2>
+        <p>On the internet, I'm a self-taught graphics designer and a technology enthusiast. Away from the screen, I'm a linguistics undergraduate. Recently I've been dabbling in and out of security; however, it'll need some time...</p>
+        <p>If you're wondering why this page is named <span class="bang">miilk</span>, that's what most people call me on the internet. They also do that at my workplace.</p>
+        <p>I like making weird things, trying odd ideas, poke random stuff around the internet, and generally just have some fun. Sometimes that turns into a project; sometimes it's just a note for later.</p>
+        <p>This place is always a work in progress. You can look through my <a href="/projects/">projects</a> or read the <a href="/blog/">notes</a>.</p>
+        <h2>Find me around the web</h2>
+        <p>My projects are usually archived or publicly developed on GitHub. Here are a few other places to find me.</p>
+        <div class="social-links" aria-label="Social profiles">{socialLinks.map(({ label, href }) => <a href={href} target="_blank" rel="me noopener noreferrer">{label} ↗</a>)}</div>
+        <p>You can shoot me an email at <a href="mailto:shimeji.rin@gmail.com">shimeji.rin@gmail.com</a>. If you believe you need it, please check <a href="/.well-known/security.txt">security.txt</a>.</p>
+      </div>
+      <aside class="about-card"><div class="card-heading"><span>FIELD NOTE</span><span>Sept 21, 2026</span></div><div class="about-art"><AsciiMagnifier /></div><div class="card-caption"><span>curious by default</span><span>80 × 73</span></div></aside>
+    </div>
+    <div class="detail-grid">
+      <section class="detail-card stack-card" aria-labelledby="stack-heading">
+        <div class="detail-top"><span>tech stack</span><a href={site.github} target="_blank" rel="me noopener noreferrer">from github ↗</a></div>
+        <h2 id="stack-heading">What I reach for<span>.</span></h2>
+        <div class="stack-groups">
+          <div><span>languages</span><p>TypeScript · JavaScript · Python · C++ · Bash</p></div>
+          <div><span>web</span><p>Astro · React · Next.js · Express · Bun</p></div>
+          <div><span>systems</span><p>NixOS · Git · zsh · PowerShell</p></div>
+        </div>
+      </section>
+
+      <SpotifyList playlistUrl={site.spotifyPlaylist} profileUrl={site.spotify} />
+
+      <section class="detail-card orbit-card" aria-labelledby="orbit-heading">
+        <div class="detail-top"><span>currently learning</span><span aria-hidden="true">✦</span></div>
+        <h2 id="orbit-heading">In my orbit<span>.</span></h2>
+        <p>Things I keep circling back to, whether or not they become something finished.</p>
+        <ul>
+          <li><span>graphics</span><strong>visual systems & layout & y2k-esque</strong></li>
+          <li><span>security</span><strong>blue teaming</strong></li>
+          <li><span>language</span><strong>linguistics undergrad / zh-cn</strong></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .bang { color: var(--yellow); }
+  .about-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(285px,.75fr); gap: 14px; align-items: stretch; }
+  .about-copy { min-width: 0; border: 1px solid var(--line); background: var(--surface); padding: 31px 35px; }
+  .about-copy h2:first-child { margin-top: 0; }
+  .social-links { display: flex; flex-wrap: wrap; gap: 8px; margin: -7px 0 22px; }
+  .social-links a { border: 1px solid var(--line); padding: 7px 10px; color: var(--aqua); font-size: .78rem; text-decoration: none; }
+  .social-links a:hover { border-color: var(--aqua); }
+  .about-card { border: 1px solid #665c54; background: var(--bg-deep); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-heading, .card-caption { display: flex; justify-content: space-between; gap: 8px; font-size: .66rem; color: var(--muted-light); letter-spacing: .07em; }
+  .about-art { flex: 1; min-width: 0; min-height: 330px; overflow: hidden; display: grid; place-items: center; }
+  .card-caption { border-top: 1px solid var(--line); padding-top: 13px; }
+  .detail-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 14px; margin-top: 14px; align-items: stretch; }
+  .detail-card { min-width: 0; padding: 22px 24px; border: 1px solid var(--line); background: var(--surface-raised); }
+  .stack-card { grid-column: span 4; }
+  .detail-grid :global(.spotify-list) { grid-column: span 5; }
+  .orbit-card { grid-column: span 3; background: #3b333d; border-color: #655263; }
+  .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--yellow); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; }
+  .detail-top a { color: var(--aqua); text-decoration: none; letter-spacing: 0; text-transform: none; }
+  .detail-top a:hover { color: var(--yellow); }
+  .detail-card h2 { margin: 16px 0 20px; font-family: var(--serif); font-size: 1.75rem; font-weight: 520; letter-spacing: -.025em; line-height: 1.05; }
+  .detail-card h2 span { color: var(--yellow); }
+  .stack-groups { display: grid; gap: 16px; }
+  .stack-groups div { padding-top: 12px; border-top: 1px solid var(--line); }
+  .stack-groups span, .orbit-card li span { color: var(--aqua); font-size: .62rem; letter-spacing: .09em; text-transform: uppercase; }
+  .stack-groups p { margin: 5px 0 0; color: var(--muted-light); font-size: .76rem; line-height: 1.5; }
+  .orbit-card > p { margin: -7px 0 21px; color: #cbb8c8; font-size: .78rem; line-height: 1.45; }
+  .orbit-card ul { margin: 0; padding: 0; border-top: 1px solid #655263; list-style: none; }
+  .orbit-card li { display: grid; gap: 3px; padding: 12px 0; border-bottom: 1px solid #574854; }
+  .orbit-card li span { color: var(--purple); }
+  .orbit-card li strong { color: var(--fg); font-size: .75rem; line-height: 1.35; }
+  @media(max-width: 960px) { .stack-card, .detail-grid :global(.spotify-list) { grid-column: span 6; }.orbit-card { grid-column: span 12; }.orbit-card ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; border-top: 0; }.orbit-card li { border-top: 1px solid #655263; } }
+  @media(max-width: 750px) { .about-grid { grid-template-columns: 1fr; }.about-card { max-width: none; }.about-art { min-height: 300px; }.stack-card, .detail-grid :global(.spotify-list), .orbit-card { grid-column: 1 / -1; }.orbit-card ul { grid-template-columns: 1fr; gap: 0; border-top: 1px solid #655263; }.orbit-card li { border-top: 0; } }
+  @media(max-width: 500px) { .about-copy { padding: 24px; } }
+</style>

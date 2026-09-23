@@ -1,0 +1,95 @@
+---
+import '@fontsource-variable/fraunces/wght.css';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { nav, site, socialLinks } from '../data/site';
+import SocialIcon from '../components/SocialIcon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} / ${site.name}` : site.title;
+const currentPath = Astro.url.pathname;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const siteBase = Astro.site ?? Astro.url;
+const discordEmbed = {
+  component: {
+    type: 17,
+    accent_color: 0xfabd2f,
+    components: [
+      { type: 10, content: `# ${pageTitle}\n${description}` },
+      {
+        type: 1,
+        components: [
+          { type: 2, style: 5, label: 'Open page', url: canonical },
+          { type: 2, style: 5, label: 'Projects', url: new URL('/projects/', siteBase).toString() },
+          { type: 2, style: 5, label: 'Blog', url: new URL('/blog/', siteBase).toString() },
+        ],
+      },
+      { type: 1, components: socialLinks.map(({ label, href }) => ({ type: 2, style: 5, label, url: href })) },
+    ],
+  },
+};
+const discordEmbedJson = JSON.stringify(discordEmbed).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#282828" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <script id="discord:component-embed" type="application/json" is:inline set:html={discordEmbedJson}></script>
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="rin's notes" href="/rss.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{pageTitle}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">skip to content</a>
+    <div class="site-shell">
+      <header class="site-header wrap">
+        <a class="brand" href="/" aria-label="rin, home">
+          <span class="brand-mark" aria-hidden="true">@</span>
+          <span>miilk</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {nav.map(({ label, href }) => (
+            <a href={href} aria-current={currentPath === href || (href !== '/' && currentPath.startsWith(href)) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <nav class="social-nav" aria-label="Social profiles">
+          {socialLinks.map(({ label, href }) => <a href={href} target="_blank" rel="me noopener noreferrer" aria-label={`${label} profile, opens in a new tab`} title={label}><SocialIcon name={label} /></a>)}
+        </nav>
+      </header>
+
+      <main id="main"><slot /></main>
+
+      <footer class="site-footer wrap">
+        <div class="footer-top">
+          <div>
+            <span class="footer-mark" aria-hidden="true">@</span>
+            <p>silliness sprinkled on top</p>
+          </div>
+          <div class="footer-links">
+            <a href="/rss.xml">rss ↗</a>
+            <a href="#top">back to top ↑</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© {new Date().getFullYear()} rin</span>
+          <span>somewhere on the internet <span class="footer-spark">✦</span></span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostRow from '../../components/PostRow.astro';
+import { getPublishedPosts, isSubpost } from '../../lib/posts';
+
+const posts = (await getPublishedPosts()).filter((post) => !isSubpost(post.id));
+---
+
+<BaseLayout title="Blog" description="Notes and writings.">
+  <div class="wrap">
+    <header class="page-heading"><span class="eyebrow">words in progress</span><h1>The blog<span class="dot">.</span></h1><p>Project notes, weird discoveries, and whatever else seems worth remembering. Written when there's something to say.</p></header>
+    <section aria-labelledby="latest-title" class="blog-section">
+      <div class="list-heading"><h2 id="latest-title">Latest notes</h2><a href="/rss.xml">subscribe via rss ↗</a></div>
+      <div class="post-list">{posts.map((post, index) => <PostRow post={post} number={String(index + 1).padStart(2, '0')} />)}</div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .dot { color: var(--yellow); }
+  .blog-section { min-width: 0; border: 1px solid var(--line); background: var(--surface); padding: 26px; }
+  .list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  .list-heading h2 { font-family: var(--serif); font-size: 1.8rem; font-weight: 520; margin: 0; }
+  .list-heading a { color: var(--aqua); font-size: .75rem; text-decoration: none; white-space: nowrap; }.list-heading a:hover { text-decoration: underline; }
+  @media(max-width: 500px) { .list-heading { flex-direction: column; align-items: start; gap: 5px; } }
+</style>

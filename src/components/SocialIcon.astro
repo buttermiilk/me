@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: 'GitHub' | 'X' | 'Twitch' | 'Discord';
+}
+
+// SVG assets from Simple Icons v16.1.0: https://github.com/simple-icons/simple-icons
+const { name } = Astro.props;
+const icon = name.toLowerCase();
+---
+
+<span class="social-icon" style={`--icon: url('/icons/social/${icon}.svg')`} aria-hidden="true"></span>
+
+<style>
+  .social-icon {
+    display: block;
+    width: 19px;
+    height: 19px;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+</style>

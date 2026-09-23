@@ -1,0 +1,65 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { formatDate, getPublishedPosts, postHref, postSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: postSlug(post.id) }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<'blog'>; }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter(({ depth, text }) => depth >= 2 && depth <= 3 && text.trim());
+const seriesRoot = post.data.order !== undefined ? postSlug(post.id).split('/')[0] : undefined;
+const seriesPosts = seriesRoot
+  ? (await getPublishedPosts())
+      .filter((entry) => postSlug(entry.id) === seriesRoot || entry.id.startsWith(`${seriesRoot}/`))
+      .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  : [];
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="wrap article">
+    <a class="back-link" href="/blog/">← all notes</a>
+    <header class="article-heading">
+      <div class="eyebrow">field notes / {post.data.tags[0] ?? 'writing'}</div>
+      <h1>{post.data.title}</h1>
+      <p>{post.data.description}</p>
+      <div class="article-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><span aria-hidden="true">*</span><span>by rin</span></div>
+      {seriesPosts.length > 1 && <nav class="series-nav" aria-label="Post series">{seriesPosts.map((entry, index) => <a href={postHref(entry.id)} aria-current={entry.id === post.id ? 'page' : undefined}>{String(index + 1).padStart(2, '0')} / {entry.data.title}</a>)}</nav>}
+    </header>
+    {post.data.image && <Image class="article-banner" src={post.data.image} alt="" width={1200} height={630} loading="eager" />}
+    <div class="article-rule"><span>*</span></div>
+    <div class:list={['article-layout', { 'without-toc': !tocHeadings.length }]}>
+      <div class="prose article-body"><Content /></div>
+      {tocHeadings.length > 0 && <TableOfContents headings={tocHeadings} />}
+    </div>
+    <footer class="article-footer"><span>thanks for reading <span aria-hidden="true">*</span></span><a href="/blog/">back to the blog →</a></footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .article { max-width: 1120px; padding-top: 54px; }
+  .back-link { color: var(--aqua); font-size: .78rem; text-decoration: none; }.back-link:hover { text-decoration: underline; }
+  .article-heading { padding: 53px 0 42px; max-width: 790px; }
+  .article-heading h1 { font-family: var(--serif); font-size: clamp(2.75rem, 5.3vw, 4.5rem); font-weight: 540; letter-spacing: -.055em; line-height: 1.08; margin: 16px 0 18px; }
+  .article-heading p { color: var(--muted-light); font-size: 1.09rem; line-height: 1.5; margin: 0; }
+  .article-meta { display: flex; align-items: center; gap: 14px; margin-top: 28px; color: var(--muted); text-transform: uppercase; letter-spacing: .09em; font-size: .7rem; }
+  .article-meta span:nth-child(2) { color: var(--yellow); font-size: 1rem; }
+  .series-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
+  .series-nav a { padding: 5px 8px; border: 1px solid var(--line); color: var(--muted-light); font-size: .67rem; text-decoration: none; }
+  .series-nav a:hover, .series-nav a[aria-current='page'] { border-color: var(--yellow); color: var(--yellow); }
+  .article-banner { display: block; width: 100%; max-width: 950px; max-height: 460px; margin-bottom: 45px; border: 1px solid var(--line); object-fit: cover; }
+  .article-rule { height: 1px; background: var(--line); position: relative; max-width: 950px; margin-bottom: 54px; }.article-rule span { position: absolute; right: 0; top: -13px; color: var(--yellow); background: var(--bg); padding-left: 10px; }
+  .article-layout { display: grid; grid-template-columns: minmax(0, 720px) minmax(180px, 1fr); gap: clamp(35px, 6vw, 72px); align-items: start; overflow: visible; }
+  .article-layout.without-toc { grid-template-columns: minmax(0, 720px); }
+  .article-body { min-width: 0; min-height: 230px; }
+  .article-footer { max-width: 720px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); margin-top: 70px; padding-top: 24px; font-size: .76rem; color: var(--muted); }
+  .article-footer span span { color: var(--yellow); }.article-footer a { color: var(--yellow); text-decoration: none; }.article-footer a:hover { text-decoration: underline; }
+  @media(max-width: 920px) { .article-layout { display: flex; flex-direction: column-reverse; gap: 0; }.article-body { width: 100%; }.article-banner { margin-bottom: 35px; } }
+  @media(max-width: 600px) { .article { padding-top: 30px; }.article-heading { padding: 42px 0 34px; }.article-rule { margin-bottom: 42px; }.article-footer { align-items: start; flex-direction: column; }.series-nav { flex-direction: column; }.series-nav a { width: 100%; } }
+</style>
