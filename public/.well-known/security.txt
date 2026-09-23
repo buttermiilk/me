@@ -1,0 +1,29 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+# Contact
+# If there is a very special need, or in case of security contact, please reach out to me via this email.
+# Other channels are available, but reach out via email first.
+Contact: mailto:sh1m3ji@disroot.org
+
+# Expiry date
+# If this is not updated in a timely manner, consider this file and its attached content hijacked.
+Expires: 2027-09-22T00:00:00Z
+
+# Languages
+Preferred-Languages: en, vi
+
+# OpenPGP
+Encryption: keys.openpgp.org/vks/v1/by-fingerprint/6EEA8F49B00E0EEA3A3164DEA9B7F275D0F64688
+
+# Canonical address
+# Ideally there should only be one copy of this file around.
+# If there are multiple, the source is this address.
+Canonical: https://miilk.hse.tw/.well-known/security.txt
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQRu6o9JsA4O6joxZN6pt/J10PZGiAUCarQtUQAKCRCpt/J10PZG
+iJ63AQDlTmlqT67nhJ0mJD2O5MVni5T4a/XVeAGMyuFKKf0TdwD+Nl96z6GVtdLa
+HgPfCorMfC53gIKznnx31cKFS/0N5QU=
+=zG8t
+-----END PGP SIGNATURE-----

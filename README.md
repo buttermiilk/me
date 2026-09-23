@@ -1,0 +1,32 @@
+# milk
+
+personal Astro portfo and blog.
+
+## build & run
+
+```sh
+npm install
+npm run dev
+```
+
+open `http://localhost:4321`. Run `npm run build` for a static production build.
+
+## editing
+- add long-form design case studies to `src/content/projects/`. add the page URL as `caseStudy` in `src/data/projects.ts` to connect its project card.
+- add Markdown posts to `src/content/blog/`. each post needs `title`, `description`, `date`, and `tags` in its frontmatter. set `draft: true` to hide one from the site and RSS feed.
+- posts can use `.md` or `.mdx`. headings automatically become a sticky table of contents on article pages.
+- write inline math as `$x^2$` and display math as `$$x^2$$`. KaTeX renders both during the build.
+- fenced code blocks use Expressive Code. they support language highlighting, line numbers, titles, marked lines, and collapsible sections.
+- mdx posts can import `src/components/ChallengeCard.astro` for CTF challenge details and `src/components/SeriesLink.astro` for links back to a post series.
+
+## deploying
+
+this site is fully static. 
+
+connect this repository to a static host with `npm run build` as the build command and `dist` as the output directory. no server adapter or runtime environment variables are needed.
+
+add a subdomain in the host's custom-domain settings, then update its DNS record as instructed by the host.
+
+## license
+
+the project is licensed under the MIT License; see LICENSE. posts, more explicitly, the `content` folder; however, is under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
