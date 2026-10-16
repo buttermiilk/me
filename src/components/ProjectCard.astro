@@ -17,7 +17,7 @@ const projectIsExternal = !project.caseStudy;
     <h3><a href={projectHref} target={projectIsExternal ? '_blank' : undefined} rel={projectIsExternal ? 'noopener noreferrer' : undefined}>{project.title}<span aria-hidden="true">{projectIsExternal ? '↗' : '→'}</span></a></h3>
     <p>{project.description}</p>
     <div class="project-bottom">
-      <div class="project-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
+      <div class="project-tags">{project.tags.map((tag: string) => <span>{tag}</span>)}</div>
       <div class="project-links">
         {project.caseStudy && <a class="case-link" href={project.caseStudy}>case study →</a>}
         <a class="source-link" href={project.href} target="_blank" rel="noopener noreferrer">source ↗</a>
