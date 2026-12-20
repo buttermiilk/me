@@ -92,7 +92,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outlin
 .prose a { color: var(--yellow); text-underline-offset: 3px; }
 .prose a:hover { color: var(--aqua); }
 .prose strong { color: var(--fg); }
-.prose blockquote { margin: 2em 0; padding: .2em 0 .2em 1.5em; border-left: 2px solid var(--yellow); color: var(--fg); font-family: var(--serif); font-size: 1.35rem; }
+.prose blockquote { margin: 1.6rem 0; padding: .25rem 0 .25rem 1.25rem; border-left: 2px solid var(--yellow); color: var(--muted-light); font-family: var(--serif); font-style: italic; font-size: 1.06rem; line-height: 1.6; }
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose .callout { --callout-accent: var(--blue); margin: 1.7rem 0; font-size: 1.04rem; line-height: 1.62; color: var(--muted-light); }
+.prose .callout[data-callout='important'], .prose .callout[data-callout='formal'] { --callout-accent: var(--yellow); }
+.prose .callout[data-callout='tip'] { --callout-accent: var(--aqua); }
+.prose .callout[data-callout='warning'] { --callout-accent: var(--orange); }
+.prose .callout[data-callout='caution'] { --callout-accent: var(--red); }
+.prose .callout-body > :first-child { margin-top: 0; }
+.prose .callout-body > :last-child { margin-bottom: 0; }
+.prose .callout-normal { padding: .95rem 1.15rem; border: 1px solid var(--line); border-left: 3px solid var(--callout-accent); background: var(--surface); }
+.prose .callout-normal .callout-title { margin-bottom: .45rem; color: var(--callout-accent); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.prose .callout-formal { border: 1px solid var(--line); background: var(--bg-deep); box-shadow: 6px 6px 0 #1d2021; }
+.prose .callout-formal .callout-title { padding: .55rem 1.1rem; border-bottom: 1px solid var(--line); border-top: 2px solid var(--callout-accent); background: var(--surface-raised); color: var(--callout-accent); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.prose .callout-formal .callout-body { padding: 1rem 1.15rem; }
 .prose :not(pre) > code { color: var(--aqua); background: var(--surface-raised); padding: .1em .3em; font-size: .9em; overflow-wrap: anywhere; }
 .prose > pre { margin: 1.8rem 0; background: var(--bg-deep); border: 1px solid var(--line); box-shadow: 6px 6px 0 #1d2021; padding: 1.3em; overflow: auto; line-height: 1.5; }
 .prose > pre code { background: transparent; padding: 0; }
@@ -107,8 +121,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outlin
 .prose .katex-display > .katex { flex: 0 0 auto; margin-inline: auto; }
 .prose .katex { color: var(--fg); font-size: 1.05em; }
 .prose .mermaid-diagram { margin: 1.8rem 0; }
-.prose .mermaid-frame { padding: 1.35rem 1.2rem; border: 1px solid var(--line); background: var(--bg-deep); box-shadow: 6px 6px 0 #1d2021; overflow-x: auto; }
-.prose .mermaid-frame svg { display: block; margin-inline: auto; height: auto; max-width: 100%; }
+.prose .mermaid-frame { padding: 1.35rem 1.2rem; border: 1px solid var(--line); background: var(--bg-deep); box-shadow: 6px 6px 0 #1d2021; }
+.prose .mermaid-frame svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
 .prose .mermaid-diagram figcaption { margin-top: .65rem; color: var(--muted); font-size: .85rem; line-height: 1.4; }
 .prose .mermaid-error { margin: 1.8rem 0; padding: 1rem 1.2rem; border: 1px solid var(--red); background: var(--bg-deep); }
 .prose .mermaid-error-message { margin: 0 0 .75rem; color: var(--red); font-size: .92rem; }

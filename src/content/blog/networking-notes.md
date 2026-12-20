@@ -85,7 +85,8 @@ Now that we've established that, the way we transport *traffic* then follows.
 | Broadcast | 1-to-all  | `FF:FF:FF:FF:FF:FF`    |
 | Multicast | 1-to-many | *Reserved group MAC*\* |
 
-\* There's a special remark for multicast that the video didn't mention, though was implicitly shown.
+> [!note]
+> \* There's a special remark for multicast that the video didn't mention, though was implicitly shown.
 
 The destination MAC field only homes one value, so 1-to-many works like this: there's a *group MAC address*, and *interested devices* will *subscribe* to this group address. It's exactly like a group chat. As to how that works, it's beyond the scope of this note, but the *switch* (we'll get to this next) uses *snooping* to forward a frame to only the subscribed ports.
 
@@ -147,7 +148,7 @@ But then STP blocks that as a loop! Do we have something that's like a VLAN but 
 After all of that, we can set up ourselves a pretty good setup.
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph SW_A["Switch A"]
         HR1["HR PC (VLAN 10)"]
         IT1["IT PC (VLAN 20)"]
@@ -223,7 +224,7 @@ When a destination IP is outside of your *local subnet*, your device sends the f
 You could imagine something like this:
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph LAN["Local Switch (Inter-VLAN)"]
         V10["VLAN 10: 10.0.10.0/24"]
         V20["VLAN 20: 10.0.20.0/24"]
@@ -247,7 +248,7 @@ Just as switches have their own MAC address tables, routers also maintain a ***r
 Consider 2 routers connecting 3 networks.
 
 ```mermaid
-flowchart LR
+flowchart TD
     N1["Network 1 (C1)"] --- RA["Router A"]
     RA --- N2["Network 2 (C2)"]
     N2 --- RB["Router B"]
@@ -264,7 +265,7 @@ There are 2 ways this could be done:
 
 As we've established, an IP address
 
-> changes depending on the network you join. At your home it's this one, at the cafe it's that one, at your lover's it's a different one.
+> …changes depending on the network you join. At your home it's this one, at the cafe it's that one, at your lover's it's a different one.
 
 How does this happen without any sort of intervention at all? Like, you should have to change this whenever you go to another location.
 
@@ -302,7 +303,8 @@ The way they're solving this right now is to use the *Private/Public* model alon
 
 I would normally put a flowchart here to recap what we did so far, but I want a homework, so here's a self-study homework for myself.
 
-> **Note:** Trace what happens step-by-step from when a laptop opens `google.com` through a router, and draw a complete flowchart.
+> [!formal] Self-study homework
+> Trace what happens step-by-step from when a laptop opens `google.com` through a router, and draw a complete flowchart.
 
 To do this one, some knowledge from the section below would be useful for some nitty-gritty parts at the end of the flowchart.
 
@@ -331,7 +333,8 @@ We now have a proper packet. In what ways can we transport it?
 | Speed/Overhead | Higher overhead, slower recovery                      | Minimal overhead, lower latency                                |
 | Typical use    | Web browsing\*, file transfers, stuff like that       | Voice/video calls, live streams, online games, stuff like that |
 
-\* It is worth to know that web browsing nowadays uses the *QUIC* standard, which runs on top of UDP. It has some other things implemented to be reliable and reduce overhead at the same time, but for this note, it's not relevant.
+> [!note]
+> \* It is worth to know that web browsing nowadays uses the *QUIC* standard, which runs on top of UDP. It has some other things implemented to be reliable and reduce overhead at the same time, but for this note, it's not relevant.
 
 ### Basic security preview
 

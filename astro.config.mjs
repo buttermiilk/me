@@ -6,6 +6,7 @@ import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-s
 import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeCallouts from './src/lib/rehype-callouts.ts';
 import rehypeMermaid from './src/lib/rehype-mermaid.ts';
 
 export default defineConfig({
@@ -62,7 +63,7 @@ export default defineConfig({
     processor: unified({
       syntaxHighlight: false,
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeMermaid, rehypeKatex],
+      rehypePlugins: [rehypeCallouts, rehypeMermaid, rehypeKatex],
     }),
   },
 });

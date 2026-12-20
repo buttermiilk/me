@@ -17,6 +17,7 @@ open `http://localhost:4321`. Run `npm run build` for a static production build.
 - posts can use `.md` or `.mdx`. headings automatically become a sticky table of contents on article pages.
 - write inline math as `$x^2$` and display math as `$$x^2$$`. KaTeX renders both during the build.
 - fenced `mermaid` code blocks render to themed SVGs during the build. pass `title="..."` or `caption="..."` on the fence for a caption.
+- blockquotes support Obsidian-style callouts: plain `> ...` for quotes, `> [!note]` / `[!aside]` / `[!remark]` for understated notes, and `> [!formal]` / `[!important]` / `[!tip]` / `[!warning]` / `[!caution]` (with optional custom title after the tag) for framed callouts.
 - fenced code blocks use Expressive Code. they support language highlighting, line numbers, titles, marked lines, and collapsible sections.
 - mdx posts can import `src/components/ChallengeCard.astro` for CTF challenge details and `src/components/SeriesLink.astro` for links back to a post series.
 

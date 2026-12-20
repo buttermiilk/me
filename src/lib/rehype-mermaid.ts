@@ -6,11 +6,23 @@ import type { Element, ElementContent, Parent, Root } from 'hast';
 const MERMAID_CONFIG: InitializeConfig = {
   theme: 'base',
   output: { cssVariables: false },
+  flowchart: {
+    nodeSpacing: 30,
+    rankSpacing: 38,
+    padding: 12,
+    wrappingWidth: 210,
+  },
+  sequence: {
+    wrap: true,
+    width: 190,
+    actorMargin: 36,
+    diagramMarginX: 20,
+  },
   themeVariables: {
     darkMode: true,
     background: '#1d2021',
     fontFamily: "'Fantasque', 'Courier New', monospace",
-    fontSize: '14px',
+    fontSize: '16px',
     primaryColor: '#32302f',
     primaryTextColor: '#ebdbb2',
     primaryBorderColor: '#fabd2f',
@@ -195,8 +207,24 @@ export default function rehypeMermaid() {
       try {
         const { svg } = await mermaid.render(id, source);
         const svgNodes = fromHtml(svg, { fragment: true }).children.filter(
-          (child): child is ElementContent => child.type === 'element',
+          (child): child is Element => child.type === 'element',
         );
+
+        for (const svgEl of svgNodes) {
+          if (svgEl.tagName !== 'svg') continue;
+          const viewBox = String(svgEl.properties?.viewBox ?? '')
+            .trim()
+            .split(/\s+/)
+            .map(Number);
+          if (viewBox.length === 4 && viewBox[2] > 0 && viewBox[3] > 0) {
+            svgEl.properties = {
+              ...svgEl.properties,
+              width: String(Math.ceil(viewBox[2])),
+              height: String(Math.ceil(viewBox[3])),
+            };
+            delete svgEl.properties.style;
+          }
+        }
 
         const figureChildren: ElementContent[] = [
           {
