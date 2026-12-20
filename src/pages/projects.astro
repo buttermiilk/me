@@ -47,8 +47,8 @@ import { site } from '../data/site';
   .work-heading { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(280px, 430px); gap: 40px; align-items: end; padding-bottom: 27px; }
   .work-heading h2 { margin: 7px 0 0; font-family: var(--serif); font-size: clamp(2.25rem, 4vw, 3.35rem); font-weight: 540; letter-spacing: -.045em; line-height: 1; }
   .work-heading h2 span { color: var(--yellow); }
-  .work-heading p { margin: 0; color: var(--muted-light); font-size: .9rem; line-height: 1.5; }
-  .project-label { color: var(--muted); border-top: 1px solid var(--line); padding: 19px 0; text-transform: uppercase; font-size: .68rem; letter-spacing: .12em; }
+  .work-heading p { margin: 0; color: var(--muted-light); font-size: .98rem; line-height: 1.5; }
+  .project-label { color: var(--muted); border-top: 1px solid var(--line); padding: 19px 0; text-transform: uppercase; font-size: .76rem; letter-spacing: .12em; }
   .projects-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 14px; }
   .projects-grid :global(.project-card) { grid-column: span 5; }
   .projects-grid :global(.project-card:nth-child(4n + 1)), .projects-grid :global(.project-card:nth-child(4n)) { grid-column: span 7; }
@@ -57,15 +57,15 @@ import { site } from '../data/site';
   .archive-heading { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(280px, 430px); gap: 40px; align-items: end; margin-top: 90px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
   .archive-heading h3 { margin: 6px 0 0; font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 530; line-height: 1; letter-spacing: -.04em; }
   .archive-heading h3 span { color: var(--yellow); }
-  .archive-heading p { margin: 0; color: var(--muted-light); font-size: .86rem; line-height: 1.5; }
+  .archive-heading p { margin: 0; color: var(--muted-light); font-size: .94rem; line-height: 1.5; }
   .archive-rows { display: grid; gap: 14px; padding-top: 20px; }
   .archive-row { display: grid; gap: 14px; align-items: stretch; }
   .archive-row.layout-triptych { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .archive-row.layout-wide-square { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); }
   .archive-row.layout-full { grid-template-columns: minmax(0, 1fr); }
   .more-work { margin-top: 85px; padding: 35px 40px; background: var(--surface-raised); border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 30px; }
-  .more-work h2 { font-family: var(--serif); font-size: 2rem; font-weight: 530; margin: 8px 0 3px; }.more-work p { color: var(--muted-light); margin: 0; font-size: .9rem; line-height: 1.45; }
-  .more-work a { border: 1px solid var(--yellow); color: var(--yellow); padding: 12px 17px; white-space: nowrap; text-decoration: none; font-size: .78rem; }.more-work a:hover { background: var(--yellow); color: var(--bg-deep); }
+  .more-work h2 { font-family: var(--serif); font-size: 2rem; font-weight: 530; margin: 8px 0 3px; }.more-work p { color: var(--muted-light); margin: 0; font-size: .98rem; line-height: 1.45; }
+  .more-work a { border: 1px solid var(--yellow); color: var(--yellow); padding: 12px 17px; white-space: nowrap; text-decoration: none; font-size: .86rem; }.more-work a:hover { background: var(--yellow); color: var(--bg-deep); }
   @media(max-width: 900px) { .projects-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.projects-grid :global(.project-card), .projects-grid :global(.project-card:nth-child(4n + 1)), .projects-grid :global(.project-card:nth-child(4n)) { grid-column: span 1; }.work-heading, .archive-heading { grid-template-columns: 1fr; gap: 16px; }.work-heading > p, .archive-heading > p { max-width: 560px; } }
   @media(max-width: 700px) { .projects-grid { grid-template-columns: 1fr; }.archive-row.layout-triptych, .archive-row.layout-wide-square, .archive-row.layout-full { grid-template-columns: minmax(0, 1fr); }.projects-grid :global(.project-art) { height: 220px; }.graphics-section { padding-top: 75px; }.archive-heading { margin-top: 70px; }.more-work { margin-top: 65px; padding: 27px; align-items: start; flex-direction: column; } }
 </style>

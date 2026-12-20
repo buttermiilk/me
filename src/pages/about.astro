@@ -55,10 +55,10 @@ import { site, socialLinks } from '../data/site';
   .about-copy { min-width: 0; border: 1px solid var(--line); background: var(--surface); padding: 31px 35px; }
   .about-copy h2:first-child { margin-top: 0; }
   .social-links { display: flex; flex-wrap: wrap; gap: 8px; margin: -7px 0 22px; }
-  .social-links a { border: 1px solid var(--line); padding: 7px 10px; color: var(--aqua); font-size: .78rem; text-decoration: none; }
+  .social-links a { border: 1px solid var(--line); padding: 7px 10px; color: var(--aqua); font-size: .86rem; text-decoration: none; }
   .social-links a:hover { border-color: var(--aqua); }
   .about-card { border: 1px solid #665c54; background: var(--bg-deep); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-  .card-heading, .card-caption { display: flex; justify-content: space-between; gap: 8px; font-size: .66rem; color: var(--muted-light); letter-spacing: .07em; }
+  .card-heading, .card-caption { display: flex; justify-content: space-between; gap: 8px; font-size: .74rem; color: var(--muted-light); letter-spacing: .07em; }
   .about-art { flex: 1; min-width: 0; min-height: 330px; overflow: hidden; display: grid; place-items: center; }
   .card-caption { border-top: 1px solid var(--line); padding-top: 13px; }
   .detail-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 14px; margin-top: 14px; align-items: stretch; }
@@ -66,20 +66,20 @@ import { site, socialLinks } from '../data/site';
   .stack-card { grid-column: span 4; }
   .detail-grid :global(.spotify-list) { grid-column: span 5; }
   .orbit-card { grid-column: span 3; background: #3b333d; border-color: #655263; }
-  .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--yellow); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; }
+  .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--yellow); font-size: .73rem; letter-spacing: .1em; text-transform: uppercase; }
   .detail-top a { color: var(--aqua); text-decoration: none; letter-spacing: 0; text-transform: none; }
   .detail-top a:hover { color: var(--yellow); }
   .detail-card h2 { margin: 16px 0 20px; font-family: var(--serif); font-size: 1.75rem; font-weight: 520; letter-spacing: -.025em; line-height: 1.05; }
   .detail-card h2 span { color: var(--yellow); }
   .stack-groups { display: grid; gap: 16px; }
   .stack-groups div { padding-top: 12px; border-top: 1px solid var(--line); }
-  .stack-groups span, .orbit-card li span { color: var(--aqua); font-size: .62rem; letter-spacing: .09em; text-transform: uppercase; }
-  .stack-groups p { margin: 5px 0 0; color: var(--muted-light); font-size: .76rem; line-height: 1.5; }
-  .orbit-card > p { margin: -7px 0 21px; color: #cbb8c8; font-size: .78rem; line-height: 1.45; }
+  .stack-groups span, .orbit-card li span { color: var(--aqua); font-size: .7rem; letter-spacing: .09em; text-transform: uppercase; }
+  .stack-groups p { margin: 5px 0 0; color: var(--muted-light); font-size: .84rem; line-height: 1.5; }
+  .orbit-card > p { margin: -7px 0 21px; color: #cbb8c8; font-size: .86rem; line-height: 1.45; }
   .orbit-card ul { margin: 0; padding: 0; border-top: 1px solid #655263; list-style: none; }
   .orbit-card li { display: grid; gap: 3px; padding: 12px 0; border-bottom: 1px solid #574854; }
   .orbit-card li span { color: var(--purple); }
-  .orbit-card li strong { color: var(--fg); font-size: .75rem; line-height: 1.35; }
+  .orbit-card li strong { color: var(--fg); font-size: .83rem; line-height: 1.35; }
   @media(max-width: 960px) { .stack-card, .detail-grid :global(.spotify-list) { grid-column: span 6; }.orbit-card { grid-column: span 12; }.orbit-card ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; border-top: 0; }.orbit-card li { border-top: 1px solid #655263; } }
   @media(max-width: 750px) { .about-grid { grid-template-columns: 1fr; }.about-card { max-width: none; }.about-art { min-height: 300px; }.stack-card, .detail-grid :global(.spotify-list), .orbit-card { grid-column: 1 / -1; }.orbit-card ul { grid-template-columns: 1fr; gap: 0; border-top: 1px solid #655263; }.orbit-card li { border-top: 0; } }
   @media(max-width: 500px) { .about-copy { padding: 24px; } }

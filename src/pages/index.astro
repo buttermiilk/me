@@ -92,61 +92,61 @@ const featuredIsExternal = !featuredProject.caseStudy;
   .home { padding-top: 28px; }
   .bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
   .tile { min-width: 0; border: 1px solid var(--line); background: var(--surface); padding: 25px; position: relative; overflow: hidden; }
-  .tile-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; color: var(--muted); font-size: .67rem; text-transform: uppercase; letter-spacing: .1em; line-height: 1.3; position: relative; z-index: 2; }
+  .tile-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; line-height: 1.3; position: relative; z-index: 2; }
   .tile-top span:last-child { text-align: right; }
   .intro-tile { grid-column: span 7; min-height: 412px; display: flex; flex-direction: column; justify-content: space-between; padding: 32px 35px; background: #35322f; }
   .intro-tile .tile-top { color: var(--aqua); }
   .intro-tile .tile-top span:last-child { color: var(--yellow); font-size: 1.2rem; line-height: .8; }
   h1 { font-family: var(--serif); font-size: clamp(2.85rem, 4.5vw, 4.15rem); line-height: 1.04; letter-spacing: -.055em; font-weight: 550; margin: 17px 0 15px; }
   h1 em { font-weight: 480; color: var(--yellow); }
-  .intro-main p { max-width: 585px; color: var(--muted-light); font-size: .96rem; line-height: 1.5; margin: 0; }
+  .intro-main p { max-width: 585px; color: var(--muted-light); font-size: 1.04rem; line-height: 1.5; margin: 0; }
   .intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 24px; }
-  .primary-link { display: inline-flex; align-items: center; justify-content: space-between; min-width: 174px; gap: 17px; padding: 10px 13px; background: var(--yellow); color: var(--bg-deep); text-decoration: none; font-size: .77rem; font-weight: 700; border: 1px solid var(--yellow); }
+  .primary-link { display: inline-flex; align-items: center; justify-content: space-between; min-width: 174px; gap: 17px; padding: 10px 13px; background: var(--yellow); color: var(--bg-deep); text-decoration: none; font-size: .85rem; font-weight: 700; border: 1px solid var(--yellow); }
   .primary-link:hover { background: var(--fg); }
-  .quiet-link { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--muted); padding-bottom: 3px; font-size: .77rem; }
+  .quiet-link { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--muted); padding-bottom: 3px; font-size: .85rem; }
   .quiet-link:hover { color: var(--yellow); border-color: var(--yellow); }
   .portrait-tile { grid-column: span 5; height: 412px; background: var(--bg-deep); border-color: #665c54; display: flex; flex-direction: column; }
   .portrait-tile::after { content: ''; position: absolute; inset: 10px; border: 1px solid #504945; pointer-events: none; }
   .portrait-wrap { position: absolute; inset: 55px 25px 65px; z-index: 1; min-width: 0; min-height: 0; overflow: hidden; }
-  .portrait-bottom { display: flex; justify-content: space-between; align-items: end; gap: 10px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted-light); font-size: .65rem; line-height: 1.4; letter-spacing: .04em; position: absolute; bottom: 25px; left: 25px; right: 25px; z-index: 1; }
-  .portrait-bottom span:last-child { color: var(--yellow); font-size: .7rem; white-space: nowrap; }
+  .portrait-bottom { display: flex; justify-content: space-between; align-items: end; gap: 10px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted-light); font-size: .73rem; line-height: 1.4; letter-spacing: .04em; position: absolute; bottom: 25px; left: 25px; right: 25px; z-index: 1; }
+  .portrait-bottom span:last-child { color: var(--yellow); font-size: .78rem; white-space: nowrap; }
   .feature-tile { grid-column: span 5; min-height: 315px; background: #343d2c; display: flex; flex-direction: column; justify-content: space-between; }
   .feature-tile .tile-top { color: #c3cd9b; }
   .feature-content { position: relative; z-index: 1; max-width: 330px; }
-  .small-label { color: var(--aqua); text-transform: uppercase; letter-spacing: .1em; font-size: .66rem; }
+  .small-label { color: var(--aqua); text-transform: uppercase; letter-spacing: .1em; font-size: .74rem; }
   .feature-content h2, .writing-tile h2, .about-tile h2, .small-project h2, .elsewhere-tile h2 { font-family: var(--serif); font-weight: 520; letter-spacing: -.035em; line-height: 1.12; }
   .feature-content h2 { margin: 10px 0; font-size: clamp(1.65rem, 2.5vw, 2.1rem); }
-  .feature-content p { color: #d0d5bd; font-size: .85rem; line-height: 1.4; margin: 0 0 18px; }
-  .feature-content a { color: var(--yellow); text-decoration: none; font-size: .76rem; border-bottom: 1px solid var(--yellow); padding-bottom: 3px; }
+  .feature-content p { color: #d0d5bd; font-size: .93rem; line-height: 1.4; margin: 0 0 18px; }
+  .feature-content a { color: var(--yellow); text-decoration: none; font-size: .84rem; border-bottom: 1px solid var(--yellow); padding-bottom: 3px; }
   .feature-content a:hover { color: var(--fg); border-color: var(--fg); }
   .writing-tile { grid-column: span 4; min-height: 315px; background: #453d2f; display: flex; flex-direction: column; }
-  .writing-date { display: flex; justify-content: space-between; gap: 10px; margin: auto 0 10px; color: var(--yellow); text-transform: uppercase; letter-spacing: .08em; font-size: .67rem; }
+  .writing-date { display: flex; justify-content: space-between; gap: 10px; margin: auto 0 10px; color: var(--yellow); text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; }
   .writing-date time { color: var(--muted-light); white-space: nowrap; }
   .writing-tile h2 { font-size: clamp(1.55rem, 2.4vw, 2rem); margin: 0 0 9px; }
   .writing-tile h2 a { text-decoration: none; }.writing-tile h2 a:hover { color: var(--yellow); }
-  .writing-tile p { color: var(--muted-light); font-size: .86rem; line-height: 1.42; margin: 0; }
-  .tile-bottom-link { display: flex; justify-content: space-between; color: var(--yellow); text-decoration: none; border-top: 1px solid #73664d; padding-top: 14px; margin-top: 28px; font-size: .73rem; }
+  .writing-tile p { color: var(--muted-light); font-size: .94rem; line-height: 1.42; margin: 0; }
+  .tile-bottom-link { display: flex; justify-content: space-between; color: var(--yellow); text-decoration: none; border-top: 1px solid #73664d; padding-top: 14px; margin-top: 28px; font-size: .81rem; }
   .tile-bottom-link:hover { color: var(--fg); }
   .about-tile { grid-column: span 3; min-height: 315px; background: #3e3540; display: flex; flex-direction: column; justify-content: space-between; }
   .about-tile .tile-top span:last-child { color: var(--purple); font-size: 1rem; line-height: .8; }
   .about-glyph { color: #d3869b55; font-family: var(--serif); font-style: italic; font-size: 7rem; line-height: 1; position: absolute; top: 55px; right: 16px; }
   .about-content { position: relative; z-index: 1; }
   .about-content h2 { font-size: 1.8rem; margin: 0 0 9px; }
-  .about-content p { color: #d4bfce; font-size: .84rem; line-height: 1.4; margin: 0 0 17px; }
-  .about-content a { color: var(--purple); text-decoration: none; font-size: .73rem; border-bottom: 1px solid var(--purple); padding-bottom: 3px; }
+  .about-content p { color: #d4bfce; font-size: .92rem; line-height: 1.4; margin: 0 0 17px; }
+  .about-content a { color: var(--purple); text-decoration: none; font-size: .81rem; border-bottom: 1px solid var(--purple); padding-bottom: 3px; }
   .small-project { grid-column: span 4; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
   .taiko-tile { background: #473d2f; }.design-tile { background: #303944; }
   .taiko-tile::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, #473d2fdf, transparent 48%); }
   .small-project-copy { position: relative; z-index: 1; }
-  .small-project-copy > span { color: var(--muted-light); font-size: .67rem; text-transform: uppercase; letter-spacing: .08em; }
+  .small-project-copy > span { color: var(--muted-light); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
   .small-project h2 { font-size: 1.55rem; margin: 6px 0 0; }
   .small-project h2 a { text-decoration: none; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
   .small-project h2 a:hover { color: var(--yellow); }.small-project h2 a span { font-family: var(--mono); font-size: .85rem; color: var(--yellow); }
   .elsewhere-tile { grid-column: span 4; min-height: 220px; background: #353535; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
   .elsewhere-tile h2 { font-size: 1.75rem; margin: 0; }.elsewhere-tile h2 span { color: var(--yellow); }
-  .elsewhere-tile p { color: var(--muted-light); font-size: .8rem; line-height: 1.5; margin: 7px 0 0; }
-  .elsewhere-links { display: flex; flex-wrap: wrap; gap: 8px; }.elsewhere-links a { border: 1px solid #70685c; padding: 6px 9px; text-decoration: none; font-size: .67rem; line-height: 1.2; color: var(--aqua); }.elsewhere-links a:hover { border-color: var(--aqua); }
-  .home-note { margin: 23px 0 0; color: var(--muted); font-size: .7rem; }
+  .elsewhere-tile p { color: var(--muted-light); font-size: .88rem; line-height: 1.5; margin: 7px 0 0; }
+  .elsewhere-links { display: flex; flex-wrap: wrap; gap: 8px; }.elsewhere-links a { border: 1px solid #70685c; padding: 6px 9px; text-decoration: none; font-size: .75rem; line-height: 1.2; color: var(--aqua); }.elsewhere-links a:hover { border-color: var(--aqua); }
+  .home-note { margin: 23px 0 0; color: var(--muted); font-size: .78rem; }
   .home-note::first-letter { color: var(--yellow); }
   @media(max-width: 970px) {
     .bento-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
@@ -161,7 +161,7 @@ const featuredIsExternal = !featuredProject.caseStudy;
     .intro-tile, .portrait-tile, .feature-tile, .writing-tile, .about-tile, .small-project, .elsewhere-tile { grid-column: 1; }
     .intro-tile { min-height: 355px; padding: 25px; }
     h1 { font-size: clamp(2.3rem, 9vw, 3.1rem); letter-spacing: -.06em; }
-    .intro-main p { font-size: .91rem; }
+    .intro-main p { font-size: .99rem; }
     .portrait-tile { height: clamp(370px, 65vw, 420px); }
     .feature-tile { min-height: 295px; }.writing-tile { min-height: 245px; }.about-tile { min-height: 215px; }
     .small-project { min-height: 195px; }

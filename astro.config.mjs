@@ -6,6 +6,7 @@ import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-s
 import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeMermaid from './src/lib/rehype-mermaid.ts';
 
 export default defineConfig({
   site: 'https://miilk.hse.tw',
@@ -26,7 +27,7 @@ export default defineConfig({
       },
       styleOverrides: {
         codeFontFamily: 'var(--mono)',
-        codeFontSize: '.82rem',
+        codeFontSize: '.95rem',
         codeBackground: 'var(--bg-deep)',
         borderColor: 'var(--line)',
         borderRadius: '0',
@@ -61,7 +62,7 @@ export default defineConfig({
     processor: unified({
       syntaxHighlight: false,
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeMermaid, rehypeKatex],
     }),
   },
 });
