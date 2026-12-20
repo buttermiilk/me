@@ -1,0 +1,135 @@
+---
+title: 'Wasting time on Perceptle'
+description: "Reverse-engineering perceptle.com's Gaussian scoring curve, doing useless math, and manually strategizing."
+date: 2026-12-14
+tags: ['perceptle', 'reverse-engineering', 'writeup']
+authors: ['rin']
+---
+
+## The bit
+
+So recently I got fairly hooked to this one *-dle* game [Perceptle](https://perceptle.com). It's a daily perception game with five mini-tests: **Count**, **Track**, **Angle**, **Tempo**, and **Split**. Each one scores you from `0` to `100`. Normally I do just fair, some days better than others, and as a human being there's quite an appeal trying to see how well my instincts *(and a bit of strategizing!)* hold up.
+
+As I finished up Perceptle #150 (`2026-12-14`), one of my friends then trolled by going 67 for all 5 tests, as in 67 dots for count, 67px away from landing spot for track, 67° for angle and 67... something for tempo and split. The scores were as you may have expected.
+
+Naturally, the goal was then to score **exactly 67 in all five categories** without monkey-patching the page or faking `/api/submit`, just actually doing something to work out the values required then attempting it again. If any single event missed 67, refresh the page and start over.
+
+## The scoring math
+
+The page makes it really easy for one to check its whole client, it lives in a single ~33 KB JS bundle. Every event produces a `rawError` and feeds it into the exact same Gaussian curve:
+
+```js
+function score(rawError, sigma) {
+  return Math.round(100 * Math.exp(-0.5 * (rawError / sigma) ** 2));
+}
+```
+
+For `Math.round(...)` to land on **67**, the unrounded score needs to sit in $[66.5, 67.5)$, which pins the normalized error $z = \text{rawError} / \sigma$ to a very narrow slice:
+
+$$
+z \in \left(\sqrt{-2\ln(0.675)},\; \sqrt{-2\ln(0.665)}\right] \approx (0.886614,\; 0.903292]
+$$
+
+Plug in each category's $\sigma$ (to simplify here, I'm not going to mention the Joker mode, but it happens every Friday) and you get the windows:
+
+| Category | Metric (`rawError`) | Normal $\sigma$ | Normal 67 window | Window width |
+| --- | --- | --- | --- | --- |
+| **Count** | $\lvert g - n \rvert / n$ | `0.2` | `(0.17732, 0.18066]` | `0.00334` |
+| **Track** | $\lvert x - x_{\text{land}} \rvert$ (logical px) | `60` | `(53.197, 54.198]` | `1.001 px` |
+| **Angle** | angular error (deg) | `8` | `(7.093°, 7.226°]` | `0.133°` |
+| **Tempo** | $0.6 \cdot \text{drift} + 0.4 \cdot \text{jitter}$ (ms) | `60` | `(53.197, 54.198]` | `1.001 ms` |
+| **Split** | $\lvert x - x_{\text{target}} \rvert / 600$ | `0.05` | `(0.04433, 0.04516]` | `0.5003 px` |
+
+Also daily puzzles are also completely and deterministically seeded from the local `YYYY-MM-DD` string through a hash + Mulberry32-style PRNG. That's... kind of awkward, and then by just running that generator for `2026-12-14` (#150), you get every target before you try:
+
+- **Count:** `78` dots
+- **Track:** `landingX = 477.649` logical px (ball disappears at `542.8 ms`)
+- **Angle:** `93°` counterclockwise
+- **Tempo:** `108 BPM` ($T = 555.56\text{ ms}$)
+- **Split:** `3/11` from the left (`targetX = 263.6364` logical px)
+
+## Is 67 even possible in every category?
+
+I needed to figure this one out first before trying, because ahead of time I kind of figured if Count fell into something bad then 67 may not be possible at all with that math. It turned out though that there's also something more...
+
+### The gatekeeper
+The problem with Count is it works on a very tight range of integers, and for that error formula to spill out 67 there's got to be *really* specific things happening.
+
+Because $n \in [45, 85]$ and the guess $g$ are both integers, $|g - n|/n$ is discrete. Only **10 out of 41** normal dot counts (`45, 50, 56, 61, 62, 67, 72, 73, 78, 84`) can score 67 *at all*. On most days, an all-67 run is mathematically impossible before you even tried. #150 rolled `78`, which happens to be one of the 10 lucky values: guessing **`64`** (or `92`) gives $14/78 \approx 0.17949 \rightarrow \mathbf{67}$.
+
+I swear I did not stage this one up.
+
+### Track & Angle
+Track's 67 window is `1.001` logical px wide, which is wider than a single CSS pixel whenever the canvas is at least `800 px` wide, so that's just fine.
+
+Angle looked quite tight at `0.133°`, which is around the handle radius (`185` logical px), one pixel tangentially is roughly `0.28°`. However, the saving grace here is that `pointerdown` calls `setPointerCapture` and accumulates `atan2` over a **2D** `(x, y)` grid rather than a 1D circle. Across all `351` normal target angles (`5°–355°`), integer pixel coordinates that land inside the `0.133°` band exist!
+
+### Tempo
+Now, Tempo computes:
+
+```js
+rawError = 0.6 * drift + 0.4 * jitter;
+```
+
+There's one really nice detail that's in the source: the expected beat grid isn't anchored to the raw audio clock, it's anchored to the **mean of your 4 warmup taps**:
+
+$$
+i = u_{\text{last}} + \frac{1}{4}\sum_{m=0}^{3}\left(k_m - u_m\right)
+$$
+
+That means any constant delay between clicking `Ready` and firing the first warmup tap cancels out completely, as long as all 4 warmup taps stay inside $\pm T/3$ (`±185 ms`) of the clicks and the 4th tap lands before the `400 ms` lookahead schedules an extra beat.
+
+To test out (and just to make the results look less robotic than `±0 ms` jitter), some jitter vector across the 8 scored taps are added to zero-out the mean:
+
+```python
+r_ms = [-18.0, 14.0, -22.0, 19.0, -8.0, 25.0, -15.0, 5.0]  # mean 0, std 16.97 ms
+```
+
+With `jitter = 16.97 ms`, solving $0.6 \cdot d + 0.4 \cdot 16.97 = 53.70\text{ ms}$ puts the required drift around `+78.2 ms` per beat, which produces a very human-looking "dragged ~78 ms/beat, ±17 ms" stat.
+
+### Split on a small window space
+So I always play this game on a fairly small window and I didn't really expect this one to be a blocker; however, I soon found out stuff that gets to pixel counting do get complicated sometimes. Split draws a `600`-logical-pixel line (`x = 100..700`) on an `800×500` logical canvas, with $\sigma = 0.05$. Converting the 67 window into logical pixels:
+
+$$
+|x - x_{\text{target}}| \in (26.5984,\; 27.0988]
+$$
+
+That window is only **`0.5003` logical pixels wide**.
+
+Meanwhile, the CSS caps `#stage` at `min(100%, 880px, calc((100dvh - 100px) * 1.6))`, giving `#cv` a maximum width of `878 px` after its `1 px` border. At 100% zoom, **1 CSS pixel = `800 / 878 = 0.9112` logical pixels**, which is nearly twice as wide as the entire 67 window. Even with two valid sides (`target ± 26.85`), roughly **40% of normal Split targets** are skipped clean over on both sides by integer mouse pixels at `W = 878`.
+
+Now, I also went to measure my browser's screen space. Because `#app` is centered with `margin: 0 auto`, `#cv`'s `rect.left` landed on a half-pixel (`134.5`), that gave no hittable pixels for `3/11`. If I were to resize the whole window right now, I'd need to redo all my maths. I don't want that, I'm already wasting time.
+
+Then it got to me. Just bump **in-tab page zoom** up one notch (`Ctrl+=`).
+
+## Calibration run
+
+Because Perceptle only writes to `localStorage` and posts to `/api/submit` **after** Event 5 completes, we could just intentionally pause on Event 5's `Ready` card. That's free calibration if you ask me.
+
+I did a few runs, mainly just to get tempo right, however I didn't expect Angle to be incorrect. Turns out **Gecko's "110%" zoom is actually `12/11` (`1.0909…`).** Measuring `#stage` gave `959 × 599` device pixels instead of `968 × 605`. Firefox snaps zoom factors so that 1 CSS pixel stays an integer number of Gecko app units (`60 / 55 = 12/11`, making `880 × 12/11 = 960` and `550 × 12/11 = 600`). `1.10` had shifted the canvas center by ~3.5 pixels, which was worth `0.66°` (`6.5°` instead of `7.16°`)
+
+Split renders a live cyan preview tick on `pointermove` *before* you ever press the mouse button. I wrote a script to hover across a handful of candidate X coordinates without clicking and measuring the cyan tick directly against the two white endpoint ticks (`x = 100` and `x = 700`), that gave:
+
+```text
+Measured white endpoint ticks (vp dev x): x100=213.000, x700=932.000, span=719.000
+probe dev_x=377: cyan_x=376.000 -> logical_x=236.0223, dist=27.6141, score=65
+probe dev_x=378: cyan_x=377.000 -> logical_x=236.8567, dist=26.7796, score=67
+probe dev_x=379: cyan_x=378.000 -> logical_x=237.6912, dist=25.9451, score=69
+```
+
+Firefox exposes full device-pixel `PointerEvent` resolution at `12/11` zoom, and handed us `dev_x = 378`, dead center.
+
+## The run
+
+![Count 67 chip](./assets/count-67.png)
+![Track 67 chip](./assets/track-67.png)
+![Angle 67 chip](./assets/angle-67.png)
+![Tempo 67 chip](./assets/tempo-67.png)
+![Split 67 chip](./assets/split-67.png)
+
+Final results:
+![Final results with all categories scored 67](./assets/final-results.png)
+
+Five 67s. Tempo even accidentally rolled **`beats 67%`** on top of it.
+
+Worth every wasted minute.
